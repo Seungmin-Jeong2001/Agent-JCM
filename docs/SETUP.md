@@ -9,7 +9,7 @@
 ## 1. 운영체제와 네트워크
 
 1. [F01 설치 안내](F01.md)에 따라 MacBook Air M1에서 Etcher로 SanDisk USB를 만들고 삼성 노트북의 250GB SATA 디스크에 Ubuntu Server를 설치한다. SMART 검사는 설치 후 실제 Vault 이전 전에 수행한다. 호스트는 `home-server`, 설치 관리자 예시는 `server-admin`이다. `jcm`은 2절에서 만드는 서비스 계정으로 남겨 둔다. 집 Wi-Fi에서 재부팅 후 자동 연결과 덮개를 닫은 상태의 SSH 접속을 확인한다.
-2. F02에서 [Tailscale Linux 설치 안내](https://tailscale.com/docs/install/linux)에 따라 서버와 본인 기기를 등록한다. 초기 설정 중에만 LAN 주소로 직접 SSH를 사용한다. 이후 집 안팎에서 Tailscale 주소로 일반 OpenSSH 관리 키 접속을 별도 세션에서 확인하고, 성공한 뒤 LAN 직접 접속과 비밀번호 인증을 제한한다. [개발 현황 3절](STATUS.md)에 접속 방식과 전환 기준을 정리했다. 공유기 포트 포워딩과 Funnel은 사용하지 않는다.
+2. [F02 원격 관리 절차](F02.md)에 따라 삼성 서버와 맥북을 등록한다. 초기 설정 중에만 LAN 주소로 직접 SSH를 사용한다. 이후 맥에서 Tailscale 주소로 일반 OpenSSH 관리 키 접속을 별도 세션에서 확인하고, 성공한 뒤 LAN 직접 접속과 비밀번호 인증을 제한한다. [개발 현황 3절](STATUS.md)에 접속 방식과 전환 기준을 정리했다. 공유기 포트 포워딩과 Funnel은 사용하지 않는다.
 3. [접근 정책](https://tailscale.com/docs/features/access-control)의 전체 허용 규칙을 점검한다. 관리 기기만 TCP 22, 동기화 기기만 TCP 443에 접근하도록 제한하고 허용·비허용 기기에서 모두 확인한다. Tailscale 정책은 일반 LAN의 SSH 접근을 차단하지 않는다. 로컬 콘솔을 확보하고 호스트 방화벽과 SSH 인증 정책을 별도로 검증한다.
 
 ## 2. WebDAV 서비스 설치

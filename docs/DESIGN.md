@@ -8,7 +8,7 @@
 
 ```mermaid
 flowchart TD
-    PC["Mac · Windows의 로컬 Vault"] <-->|"Remotely Save"| Serve["Tailscale Serve · HTTPS"]
+    PC["맥북의 로컬 Vault"] <-->|"Remotely Save"| Serve["Tailscale Serve · HTTPS"]
     Phone["iOS · Android의 로컬 Vault"] <-->|"Remotely Save"| Serve
     GPT["맥북 Codex"] -->|"전용 SSH 키 · Tailscale"| Writer["Markdown 생성 명령"]
     subgraph Samsung["삼성 Ubuntu 서버"]
@@ -33,13 +33,13 @@ flowchart TD
 
 ### 서버 관리 경로
 
-초기 점검에서는 집 네트워크의 IP로 SSH에 접속한다. F02부터 맥북과 Windows PC는 집 안팎에서 모두 Tailscale을 통해 서버에 접속하도록 구성한다. 터미널 로그인에는 일반 OpenSSH를 사용하고 관리 키와 문서 저장 전용 키의 권한을 분리한다. [개발 현황 3절](STATUS.md)에 전환 순서와 검증 기준을 정리했다.
+초기 점검에서는 집 네트워크의 IP로 SSH에 접속한다. F02의 관리 기기는 맥북이며 Tailscale로 삼성 서버에 접속한다. 터미널 로그인에는 일반 OpenSSH를 사용하고 관리 키와 문서 저장 전용 키의 권한을 분리한다. [개발 현황 3절](STATUS.md)에 전환 순서와 검증 기준을 정리했다.
 
 ### 기기별 동기화
 
 개인 계정은 Obsidian 로그인, Tailscale 기기 인증, WebDAV 접근으로 나뉜다. 새 기기는 각각 등록한다. Tailscale Serve의 HTTPS 주소를 통해 서버에 접속하며 개인 기기에만 접근을 허용한다. WebDAV에는 별도 인증을 적용한다.
 
-- Mac, Windows, iPhone, iPad, Android에서 동일한 이름의 로컬 Vault와 동일한 WebDAV 대상을 사용한다. iOS는 커뮤니티 플러그인의 실제 동작을 먼저 확인한다.
+- 맥북과 동기화 대상으로 정한 모바일 기기에서 동일한 이름의 로컬 Vault와 동일한 WebDAV 대상을 사용한다. iOS는 커뮤니티 플러그인의 실제 동작을 먼저 확인한다.
 - 앱을 열었을 때와 저장 후 동기화를 사용한다. 휴대폰 백그라운드에서는 즉시 반영을 기대하기 어렵다. 파일이 없으면 수동 동기화 결과와 마지막 오류를 확인한다.
 - 기기가 오프라인일 때 같은 문서를 두 곳에서 수정하면 충돌할 수 있다. 무료판의 충돌 선택은 내용 병합을 보장하지 않는다. 서로 다른 수정본이 있으면 각 기기에서 별도로 복사한 뒤 수동 병합한다.
 - 서버에서 직접 읽고 쓸 수 있도록 Remotely Save의 파일 암호화 기능은 끈다. 실제 서버에는 평문 파일이 저장된다. 전송은 Tailscale과 HTTPS로 보호한다. 별도 매체에 버전별 백업을 보관한다.
